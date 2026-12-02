@@ -25,7 +25,7 @@
     <p class="lede">金刚石中一个原子尺度的缺陷——氮-空位（NV）色心——是一把能读出磁场的"量子罗盘"。本页用五分钟讲清三件事：为什么它有零场劈裂、自旋朝向如何决定共振峰的位置、以及怎样从 8 个共振峰反推出外加磁场的<strong>大小与方向</strong>。</p>
     <div class="hero-badges">
       <span class="badge">零场劈裂 <b>D ≈ 2870 MHz</b></span>
-      <span class="badge">旋磁比 <b>γ = 28.02 MHz/mT</b></span>
+      <span class="badge">旋磁比 <b>γ = 28.02495 MHz/mT</b></span>
       <span class="badge">荧光 <b>637 nm</b> 红光</span>
       <span class="badge">泵浦 <b>532 nm</b> 绿光</span>
     </div>
@@ -77,12 +77,12 @@
   <div class="wrap">
     <div class="kicker">02 · ODMR</div>
     <h2>为什么会产生峰？</h2>
-    <p class="lede">NV 色心的妙处在于：<strong>自旋态可以直接用荧光亮度区分</strong>。一束绿光、一根微波天线、一个光电探测器，就构成了完整的读出装置。</p>
+    <p class="lede">NV 色心<strong>自旋态可以直接用荧光亮度区分</strong>。一束绿光、一根微波天线、一个光电探测器，就构成了完整的读出装置。</p>
 
-    <h3 style="margin-top:24px">实验上如何测出 ESR 频率？（教程 §3.2）</h3>
+    <h3 style="margin-top:24px">实验上如何测出 ESR 频率？</h3>
     <div class="cols">
       <div>
-        <p>思路一句话：<strong>保持绿光照射、扫描微波频率、盯着红色荧光看</strong>。具体分四步：</p>
+        <p><strong>保持绿光照射、扫描微波频率、盯着红色荧光看</strong>。具体分四步：</p>
         <p><b style="color:var(--p-green)">① 施加微波</b>——在金刚石附近的一根导线中通入振荡电流，产生一个振荡的微波磁场。它是叠加在待测静磁场之外的"探针"，本身穿过金刚石几乎不发生改变。</p>
         <p><b style="color:var(--p-green)">② 持续泵浦</b>——整个过程中绿激光保持照射，NV 自旋不断被洗回亮的 m<sub>s</sub> = 0 态，荧光维持在高位。</p>
         <p><b style="color:var(--p-amber)">③ 扫频监测</b>——在预期的 ESR 频率附近缓慢扫描微波频率，同时记录光致发光强度。这条"荧光–频率"曲线就是 ESR 谱（即 ODMR 谱）。</p>
@@ -111,7 +111,7 @@
     <div class="kicker">03 · Zeeman &amp; 八个峰</div>
     <h2>为什么峰的位置代表磁场的朝向？</h2>
     <p class="lede">加上外磁场 <b>B</b> 后，塞曼项 γ·<b>B</b>·<b>S</b> 起作用。<strong>关键是：只有磁场在 NV 轴向上的投影 B<sub>∥</sub> 才能有效地拉开 m<sub>s</sub> = ±1 的能量差</strong>（一阶近似下）。</p>
-    <div class="formula">f<sub>±</sub> ≈ D ± γ · B<sub>∥</sub> ，&nbsp; B<sub>∥</sub> = <b>B</b> · <b>n̂</b><sub>NV</sub> ，&nbsp; γ = 28.02 MHz/mT</div>
+    <div class="formula">f<sub>±</sub> ≈ D ± γ · B<sub>∥</sub> ，&nbsp; B<sub>∥</sub> = <b>B</b> · <b>n̂</b><sub>NV</sub> ，&nbsp; γ = 28.02495 MHz/mT（CODATA 自由电子旋磁比，对 NV 同样适用，ppm 级准确）</div>
     <div class="esr-lab" aria-labelledby="esrLabTitle">
       <div class="esr-lab-head">
         <div>
@@ -155,6 +155,7 @@
         <p>频率测量可以精确到 kHz 量级，换算下来磁场灵敏度可达 nT/√Hz 量级——这是 NV 磁测量迷人的根本原因。</p>
       </div>
     </div>
+    <p class="hint" style="margin-top:20px">以上单轴频率曲线与峰位劈裂的详细计算过程，可参考 TU Delft 量子磁测量教程：<a href="https://magnetometryrp.quantumtinkerer.tudelft.nl/8_Optional/" target="_blank" rel="noopener">magnetometryrp.quantumtinkerer.tudelft.nl/8_Optional</a>。</p>
   </div>
 </section>
 

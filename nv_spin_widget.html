@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NV 电子自旋与微波共振</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { color: var(--kimi-color-text-primary); }
+  button, input, select, textarea { font: inherit; }
+  .nv-widget {
+    width: 100%;
+    padding-block-start: var(--kimi-space-4);
+    padding-inline: var(--kimi-space-4);
+    padding-block-end: var(--kimi-space-4);
+    font-family: var(--kimi-font-sans, sans-serif);
+  }
+  svg text { font-family: var(--kimi-font-sans, sans-serif); }
+  .intro { max-width: 860px; margin: var(--kimi-space-2) 0 var(--kimi-space-4); }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--kimi-space-2);
+    margin-bottom: var(--kimi-space-4);
+  }
+  .flow-item {
+    border-block-start: 1px solid var(--kimi-color-border);
+    padding-block-start: var(--kimi-space-2);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--kimi-color-text-secondary);
+  }
+  .flow-item strong { color: var(--kimi-color-text-primary); font-weight: 500; display: block; }
+  .step-no { display: inline-block; min-width: 20px; color: var(--kimi-color-text-tertiary); }
+  .controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--kimi-space-4);
+    margin-bottom: var(--kimi-space-3);
+  }
+  .control-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--kimi-space-2); }
+  .control-value { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-weight: 500; white-space: nowrap; }
+  .nv-range { width: 100%; margin: var(--kimi-space-2) 0 0; accent-color: var(--kimi-color-text-primary); }
+  .button-row { display: flex; flex-wrap: wrap; gap: var(--kimi-space-2); margin-bottom: var(--kimi-space-4); }
+  .formula {
+    padding: var(--kimi-space-3) 0;
+    border-block: 1px solid var(--kimi-color-border);
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--kimi-color-text-secondary);
+    margin-bottom: var(--kimi-space-4);
+  }
+  .formula .main-formula { color: var(--kimi-color-text-primary); font-weight: 500; }
+  .visual-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: var(--kimi-space-3);
+    align-items: stretch;
+  }
+  .diagram-panel { padding: var(--kimi-space-3); min-width: 0; }
+  .panel-title { margin: 0 0 var(--kimi-space-1); font-size: 15px; line-height: 22px; font-weight: 500; }
+  .panel-note { margin: 0; font-size: 12px; line-height: 18px; color: var(--kimi-color-text-tertiary); }
+  .diagram { display: block; width: 100%; height: auto; margin-block-start: var(--kimi-space-1); }
+  .spectrum { cursor: crosshair; touch-action: none; }
+  .readout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--kimi-space-3);
+    align-items: center;
+    margin-block-start: var(--kimi-space-3);
+    padding-block-start: var(--kimi-space-3);
+    border-block-start: 1px solid var(--kimi-color-border);
+  }
+  .status-text { font-size: 14px; line-height: 21px; color: var(--kimi-color-text-secondary); }
+  .status-text strong { color: var(--kimi-color-text-primary); font-weight: 500; }
+  .brightness { text-align: right; white-space: nowrap; }
+  .brightness-value { font-size: 28px; line-height: 32px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .brightness-label { font-size: 12px; color: var(--kimi-color-text-tertiary); }
+  .takeaway { margin: var(--kimi-space-3) 0 0; font-size: 14px; line-height: 22px; }
+  details { margin-block-start: var(--kimi-space-2); color: var(--kimi-color-text-secondary); font-size: 12px; line-height: 20px; }
+  summary { cursor: pointer; color: var(--kimi-color-text-primary); }
+  .level-line { stroke-width: 3; stroke-linecap: round; transition: stroke var(--t-fast) var(--ease-out); }
+  .guide { stroke: var(--kimi-color-text-quaternary); stroke-width: 1; stroke-dasharray: 4 5; }
+  .axis { stroke: var(--kimi-color-text-quaternary); stroke-width: 1; }
+  .svg-primary { fill: var(--kimi-color-text-primary); }
+  .svg-secondary { fill: var(--kimi-color-text-secondary); }
+  .svg-tertiary { fill: var(--kimi-color-text-tertiary); }
+  @media (max-width: 680px) {
+    .visual-grid, .controls { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; gap: var(--kimi-space-3); }
+    .flow-item { padding-block-start: var(--kimi-space-1); }
+  }
+</style>
+</head>
+<body>
+<main class="nv-widget">
+  <h1 class="kimi-page-title" style="margin:0">NV 共振的物理原因：交变磁场同步推动自旋</h1>
+  <p class="intro kimi-text-secondary">
+    NV 中心是钻石中的“氮原子＋邻近空位”，基态是 S = 1 的电子自旋系统。自旋带有磁矩 μ，因此静磁场会产生取向能 −μ·B。“像条形磁铁”指这层磁矩—磁场耦合，不是说电子真的在经典自转；量子体系只有 m<sub>s</sub> = 0、+1、−1 三个允许投影。
+  </p>
+
+  <section class="flow" aria-label="两幅图背后的物理机制">
+    <div class="flow-item"><strong><span class="step-no">1</span>能级为什么分裂</strong>自旋—自旋相互作用和晶体环境产生 D·S<sub>z</sub>²，使零磁场下 ±1 已高于 0；静磁场再通过塞曼项 γB·S<sub>z</sub> 分开 ±1。</div>
+    <div class="flow-item"><strong><span class="step-no">2</span>共振为什么发生</strong>横向微波磁场对磁矩施加交变力矩。与自旋进动同步时，作用持续累积并驱动 0 ↔ ±1；失步时，前后推动相互抵消。</div>
+    <div class="flow-item"><strong><span class="step-no">3</span>荧光为什么下凹</strong>绿光把自旋重置到亮态 0；共振微波将其转移到 ±1。±1 激发后更常经亚稳态非辐射返回，发出的红光更少。</div>
+  </section>
+
+  <section class="controls" aria-label="实验参数">
+    <label class="kimi-field">
+      <span class="control-head"><span class="kimi-label">静磁场 B（沿 NV 轴）</span><span class="control-value" id="bValue">3.0 mT</span></span>
+      <input class="nv-range" id="field" type="range" min="0" max="8" step="0.1" value="3" aria-label="静磁场，单位毫特斯拉">
+    </label>
+    <label class="kimi-field">
+      <span class="control-head"><span class="kimi-label">微波频率 f</span><span class="control-value" id="fValue">2.870 GHz</span></span>
+      <input class="nv-range" id="frequency" type="range" min="2.55" max="3.19" step="0.001" value="2.87" aria-label="微波频率，单位吉赫兹">
+    </label>
+  </section>
+
+  <div class="button-row">
+    <button class="kimi-button kimi-button--secondary" id="zeroField" type="button">零磁场</button>
+    <button class="kimi-chip" id="targetLower" type="button" aria-label="将微波频率调到较低共振频率">调到 f₋</button>
+    <button class="kimi-chip" id="targetUpper" type="button" aria-label="将微波频率调到较高共振频率">调到 f₊</button>
+    <button class="kimi-button kimi-button--primary" id="sweep" type="button">自动扫频</button>
+  </div>
+
+  <div class="formula">
+    <span class="main-formula">相互作用：H = D·S<sub>z</sub>² + γB·S<sub>z</sub> + γB<sub>1</sub>·S<sub>x</sub>cos(2πft)</span><br>
+    前两项决定能级，最后一项是微波施加的交变驱动。同步条件 hf = ΔE；沿 NV 轴时 f₋ = D − γB，f₊ = D + γB。这里 D = 2.87 GHz，γ = 0.028 GHz/mT，能量均已除以 h。
+  </div>
+
+  <section class="visual-grid">
+    <div class="kimi-panel diagram-panel">
+      <h2 class="panel-title">能级图：微波能不能“接上”？</h2>
+      <p class="panel-note">纵轴是 E/h；橙色箭头的高度代表 hf/h = f。</p>
+      <svg class="diagram" id="energySvg" viewBox="0 0 400 280" role="img" aria-labelledby="energyTitle energyDesc">
+        <title id="energyTitle">NV 基态三条自旋能级与微波能量</title>
+        <desc id="energyDesc">磁场让正负一能级向相反方向移动，微波箭头只在频率等于能级差时接上对应能级。</desc>
+        <defs>
+          <marker id="arrowMic" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L6,3 z" fill="#d97706"></path>
+          </marker>
+        </defs>
+        <text x="12" y="24" font-size="12" class="svg-tertiary">E/h (GHz)</text>
+        <line x1="94" y1="222" x2="94" y2="42" class="axis"></line>
+        <line x1="88" y1="222" x2="94" y2="222" class="axis"></line>
+        <text x="80" y="226" text-anchor="end" font-size="11" class="svg-tertiary">0</text>
+        <line x1="88" y1="72.76" x2="94" y2="72.76" class="axis"></line>
+        <text x="80" y="76.76" text-anchor="end" font-size="11" class="svg-tertiary">D</text>
+        <line id="gapLowerGuide" x1="104" y1="222" x2="284" y2="222" class="guide" opacity="0"></line>
+        <line id="levelMinus" x1="122" y1="77" x2="272" y2="77" class="level-line" stroke="var(--kimi-chart-4)"></line>
+        <line id="levelPlus" x1="122" y1="68" x2="272" y2="68" class="level-line" stroke="var(--kimi-chart-1)"></line>
+        <line id="levelZero" x1="122" y1="222" x2="272" y2="222" class="level-line" stroke="var(--kimi-chart-3)"></line>
+        <text x="284" y="226" font-size="13" class="svg-primary">mₛ = 0（亮）</text>
+        <text id="minusLabel" x="284" y="81" font-size="13" class="svg-primary">mₛ = −1（暗）</text>
+        <text id="plusLabel" x="284" y="72" font-size="13" class="svg-primary">mₛ = +1（暗）</text>
+        <text id="degenerateLabel" x="284" y="77" font-size="13" class="svg-primary" opacity="0">mₛ = ±1（暗）</text>
+        <path id="microwaveArrow" d="M196 214 L196 80" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowMic)"></path>
+        <g id="missMark" opacity="1" stroke="#d97706" stroke-width="2">
+          <line id="missA" x1="188" y1="68" x2="202" y2="82"></line>
+          <line id="missB" x1="202" y1="68" x2="188" y2="82"></line>
+        </g>
+        <circle id="hitMark" cx="195" cy="75" r="7" fill="none" stroke="#d97706" stroke-width="2" opacity="0"></circle>
+        <text id="photonLabel" x="214" y="145" font-size="12" fill="#b45309">f = 2.870 GHz</text>
+        <text id="matchLabel" x="195" y="258" text-anchor="middle" font-size="12" class="svg-secondary">频率未对上：箭头接不到任一跳迁能级</text>
+      </svg>
+    </div>
+
+    <div class="kimi-panel diagram-panel">
+      <h2 class="panel-title">荧光谱：下凹的位置就是共振</h2>
+      <p class="panel-note">点击谱图也可设置频率；拖动 B，看两个下凹如何分开。</p>
+      <svg class="diagram spectrum" id="spectrumSvg" viewBox="0 0 420 280" role="img" aria-labelledby="spectrumTitle spectrumDesc">
+        <title id="spectrumTitle">归一化红色荧光随微波频率变化</title>
+        <desc id="spectrumDesc">荧光在两个共振频率附近下降，竖线表示当前微波频率。</desc>
+        <line x1="48" y1="28" x2="48" y2="214" class="axis"></line>
+        <line x1="48" y1="214" x2="402" y2="214" class="axis"></line>
+        <line x1="48" y1="50.6" x2="402" y2="50.6" class="guide"></line>
+        <line x1="48" y1="136.9" x2="402" y2="136.9" class="guide"></line>
+        <text x="40" y="55" text-anchor="end" font-size="11" class="svg-tertiary">1.00</text>
+        <text x="40" y="141" text-anchor="end" font-size="11" class="svg-tertiary">0.75</text>
+        <text x="12" y="24" font-size="12" class="svg-tertiary">红光亮度</text>
+        <text x="48" y="237" text-anchor="middle" font-size="11" class="svg-tertiary">2.55</text>
+        <text x="225" y="237" text-anchor="middle" font-size="11" class="svg-tertiary">2.87</text>
+        <text x="402" y="237" text-anchor="middle" font-size="11" class="svg-tertiary">3.19</text>
+        <text x="225" y="260" text-anchor="middle" font-size="12" class="svg-secondary">微波频率 f (GHz)</text>
+        <path id="spectrumArea" d="" fill="var(--kimi-chart-2)" opacity="0.08"></path>
+        <path id="spectrumLine" d="" fill="none" stroke="var(--kimi-chart-2)" stroke-width="2.5" stroke-linejoin="round"></path>
+        <line id="currentLine" x1="225" y1="30" x2="225" y2="214" stroke="var(--kimi-color-text-primary)" stroke-width="1" stroke-dasharray="3 4"></line>
+        <circle id="currentDot" cx="225" cy="137" r="5" fill="var(--kimi-color-text-primary)"></circle>
+        <g id="lowerTick">
+          <line id="lowerTickLine" x1="200" y1="208" x2="200" y2="220" stroke="var(--kimi-chart-4)" stroke-width="2"></line>
+          <text id="lowerTickText" x="200" y="198" text-anchor="middle" font-size="11" class="svg-secondary">f₋</text>
+        </g>
+        <g id="upperTick">
+          <line id="upperTickLine" x1="250" y1="208" x2="250" y2="220" stroke="var(--kimi-chart-1)" stroke-width="2"></line>
+          <text id="upperTickText" x="250" y="182" text-anchor="middle" font-size="11" class="svg-secondary">f₊</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="readout" aria-live="polite">
+    <div class="status-text" id="statusText"><strong>未共振。</strong>微波能量对不上能级差，绿光使 NV 大多停留在 m<sub>s</sub> = 0。</div>
+    <div class="brightness"><div class="brightness-value" id="brightnessValue">100%</div><div class="brightness-label">相对红光亮度</div></div>
+  </section>
+  <p class="takeaway"><strong>共振的直观图像：</strong>静磁场使磁矩具有特征进动频率，横向微波磁场像周期性推力。同步时，力矩在旋转参考系中几乎保持同一方向，持续改变自旋方向，形成 0 与 ±1 之间的拉比振荡；失步时，力矩方向不断反转，净效应平均掉。</p>
+  <details>
+    <summary>经典图像与量子图像如何对应</summary>
+    “进动”描述相干自旋叠加态的磁矩期望值，不是说一个 m<sub>s</sub> 定态里的小箭头一直在转。量子语言中，微波的横向 S<sub>x</sub> 项混合 0 与 ±1，满足 Δm<sub>s</sub> = ±1；共振附近跃迁振幅相干累积。绿光与弛豫不断破坏并重启这一过程，所以连续波实验最终观察到稳定的自旋人口转移和荧光下凹。模型采用磁场沿 NV 轴的线性近似，忽略横向静磁场、应变、超精细结构与能级混合；谱线宽度及下凹深度仅用于演示。
+  </details>
+</main>
+<script>
+(function () {
+  "use strict";
+  const D = 2.87;
+  const GAMMA = 0.028;
+  const F_MIN = 2.55;
+  const F_MAX = 3.19;
+  const LINEWIDTH = 0.010;
+  const field = document.getElementById("field");
+  const frequency = document.getElementById("frequency");
+  const $ = function (id) { return document.getElementById(id); };
+  let sweeping = false;
+  let sweepTimer = null;
+  let sweepDirection = 1;
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function energyY(e) { return 222 - e * 52; }
+  function freqX(f) { return 48 + (f - F_MIN) / (F_MAX - F_MIN) * 354; }
+  function brightnessAt(f, lower, upper) {
+    function lorentzian(target) {
+      const delta = f - target;
+      return LINEWIDTH * LINEWIDTH / (delta * delta + LINEWIDTH * LINEWIDTH);
+    }
+    return 1 - 0.25 * Math.min(1, lorentzian(lower) + lorentzian(upper));
+  }
+  function brightnessY(value) { return 50.6 + (1 - value) / 0.25 * 86.3; }
+  function stopSweep() {
+    sweeping = false;
+    if (sweepTimer !== null) window.clearInterval(sweepTimer);
+    sweepTimer = null;
+    $("sweep").textContent = "自动扫频";
+    $("sweep").setAttribute("aria-pressed", "false");
+  }
+  function setFrequency(value) {
+    frequency.value = clamp(value, F_MIN, F_MAX).toFixed(3);
+    update();
+  }
+  function update() {
+    const b = Number(field.value);
+    const f = Number(frequency.value);
+    const shift = GAMMA * b;
+    const lower = D - shift;
+    const upper = D + shift;
+    const detLower = Math.abs(f - lower);
+    const detUpper = Math.abs(f - upper);
+    const onLower = detLower <= LINEWIDTH * 1.5;
+    const onUpper = detUpper <= LINEWIDTH * 1.5;
+    const onResonance = onLower || onUpper;
+    const brightness = brightnessAt(f, lower, upper);
+
+    $("bValue").textContent = b.toFixed(1) + " mT";
+    $("fValue").textContent = f.toFixed(3) + " GHz";
+    $("levelMinus").setAttribute("y1", energyY(lower));
+    $("levelMinus").setAttribute("y2", energyY(lower));
+    $("levelPlus").setAttribute("y1", energyY(upper));
+    $("levelPlus").setAttribute("y2", energyY(upper));
+    $("minusLabel").setAttribute("y", energyY(lower) + 4);
+    $("plusLabel").setAttribute("y", energyY(upper) + 4);
+    const degenerate = b < 0.05;
+    $("minusLabel").setAttribute("opacity", degenerate ? "0" : "1");
+    $("plusLabel").setAttribute("opacity", degenerate ? "0" : "1");
+    $("degenerateLabel").setAttribute("y", energyY(D) + 4);
+    $("degenerateLabel").setAttribute("opacity", degenerate ? "1" : "0");
+
+    const targetF = onResonance ? (onLower ? lower : upper) : f;
+    const targetY = energyY(targetF);
+    let d = "M 196 214";
+    const segments = 28;
+    for (let i = 1; i <= segments; i += 1) {
+      const y = 214 + (targetY + 5 - 214) * i / segments;
+      const x = 196 + Math.sin(i / segments * Math.PI * 8) * 5;
+      d += " L " + x.toFixed(2) + " " + y.toFixed(2);
+    }
+    $("microwaveArrow").setAttribute("d", d);
+    $("microwaveArrow").setAttribute("stroke-dasharray", onResonance ? "none" : "6 4");
+    $("missMark").setAttribute("opacity", onResonance ? "0" : "1");
+    $("missA").setAttribute("x1", "188"); $("missA").setAttribute("x2", "202");
+    $("missB").setAttribute("x1", "202"); $("missB").setAttribute("x2", "188");
+    $("missA").setAttribute("y1", targetY - 7); $("missA").setAttribute("y2", targetY + 7);
+    $("missB").setAttribute("y1", targetY - 7); $("missB").setAttribute("y2", targetY + 7);
+    $("hitMark").setAttribute("cy", targetY);
+    $("hitMark").setAttribute("opacity", onResonance ? "1" : "0");
+    $("photonLabel").textContent = "f = " + f.toFixed(3) + " GHz";
+    $("photonLabel").setAttribute("y", Math.max(108, (214 + targetY) / 2));
+    $("matchLabel").textContent = onResonance
+      ? "频率对上了：0 ↔ " + (onLower && onUpper ? "±1" : (onLower ? "−1" : "+1")) + " 高效跃迁"
+      : "频率未对上：箭头接不到任一跳迁能级";
+
+    const points = [];
+    for (let i = 0; i <= 260; i += 1) {
+      const sampleF = F_MIN + (F_MAX - F_MIN) * i / 260;
+      points.push([freqX(sampleF), brightnessY(brightnessAt(sampleF, lower, upper))]);
+    }
+    const linePath = points.map(function (p, i) {
+      return (i === 0 ? "M" : "L") + p[0].toFixed(2) + " " + p[1].toFixed(2);
+    }).join(" ");
+    $("spectrumLine").setAttribute("d", linePath);
+    $("spectrumArea").setAttribute("d", linePath + " L 402 214 L 48 214 Z");
+    const x = freqX(f);
+    const y = brightnessY(brightness);
+    $("currentLine").setAttribute("x1", x); $("currentLine").setAttribute("x2", x);
+    $("currentDot").setAttribute("cx", x); $("currentDot").setAttribute("cy", y);
+    const lowerX = freqX(lower);
+    const upperX = freqX(upper);
+    ["lowerTickLine"].forEach(function (id) {
+      $(id).setAttribute("x1", lowerX); $(id).setAttribute("x2", lowerX);
+    });
+    ["upperTickLine"].forEach(function (id) {
+      $(id).setAttribute("x1", upperX); $(id).setAttribute("x2", upperX);
+    });
+    $("lowerTickText").setAttribute("x", lowerX);
+    $("upperTickText").setAttribute("x", upperX);
+    $("lowerTickText").textContent = degenerate ? "f₋ = f₊" : "f₋ " + lower.toFixed(3);
+    $("upperTickText").textContent = degenerate ? "" : "f₊ " + upper.toFixed(3);
+
+    $("brightnessValue").textContent = Math.round(brightness * 100) + "%";
+    if (onResonance) {
+      const states = degenerate ? "±1" : (onLower ? "−1" : "+1");
+      $("statusText").innerHTML = "<strong>共振：红光变暗。</strong>微波把 NV 从亮态 0 推向较暗的 m<sub>s</sub> = " + states + "；绿光不断重置，微波又不断推回，因此持续看到荧光下凹。";
+    } else {
+      const nearest = Math.min(detLower, detUpper);
+      $("statusText").innerHTML = "<strong>未共振：红光较亮。</strong>微波能量对不上能级差，绿光使 NV 大多停留在 m<sub>s</sub> = 0。离最近共振还差 " + nearest.toFixed(3) + " GHz。";
+    }
+  }
+
+  field.addEventListener("input", function () { stopSweep(); update(); });
+  frequency.addEventListener("input", function () { stopSweep(); update(); });
+  $("zeroField").addEventListener("click", function () {
+    stopSweep(); field.value = "0"; setFrequency(D);
+  });
+  $("targetLower").addEventListener("click", function () {
+    stopSweep(); setFrequency(D - GAMMA * Number(field.value));
+  });
+  $("targetUpper").addEventListener("click", function () {
+    stopSweep(); setFrequency(D + GAMMA * Number(field.value));
+  });
+  $("sweep").addEventListener("click", function () {
+    if (sweeping) { stopSweep(); return; }
+    sweeping = true;
+    $("sweep").textContent = "停止扫频";
+    $("sweep").setAttribute("aria-pressed", "true");
+    sweepTimer = window.setInterval(function () {
+      let next = Number(frequency.value) + sweepDirection * 0.004;
+      if (next >= F_MAX) { next = F_MAX; sweepDirection = -1; }
+      if (next <= F_MIN) { next = F_MIN; sweepDirection = 1; }
+      frequency.value = next.toFixed(3);
+      update();
+    }, 45);
+  });
+  $("spectrumSvg").addEventListener("pointerdown", function (event) {
+    stopSweep();
+    const svg = $("spectrumSvg");
+    const point = svg.createSVGPoint();
+    point.x = event.clientX; point.y = event.clientY;
+    const local = point.matrixTransform(svg.getScreenCTM().inverse());
+    setFrequency(F_MIN + clamp((local.x - 48) / 354, 0, 1) * (F_MAX - F_MIN));
+  });
+  update();
+})();
+</script>
+</body>
+</html>

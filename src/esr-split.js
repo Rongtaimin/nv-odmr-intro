@@ -11,9 +11,11 @@ if (canvas) {
   const angleButtons = [...document.querySelectorAll('[data-esr-angle]')];
   const state = { B: Number(slider.value), theta: 45 };
   const COLORS = { lo: '#5aa9e6', hi: '#e7a13c', ink: '#d8d2c4', muted: 'rgba(216,210,196,0.48)' };
+  // 横轴（坐标轴）整体右移 0.5 mT：显示刻度 B 处取物理磁场 B + 0.5 mT，零磁场处仍呈双峰。
+  const B_AXIS_OFFSET = 0.5;
   const curves = new Map([0, 45, 90].map(theta => [theta, Array.from({ length: 121 }, (_, i) => {
     const B = i * 0.25;
-    return { B, ...calcSingleAxisPeaks(B, theta) };
+    return { B, ...calcSingleAxisPeaks(B + B_AXIS_OFFSET, theta) };
   })]));
 
   function setupCanvas() {
@@ -58,7 +60,7 @@ if (canvas) {
   function draw() {
     const { ctx, w, h } = setupCanvas();
     ctx.clearRect(0, 0, w, h);
-    const peaks = calcSingleAxisPeaks(state.B, state.theta);
+    const peaks = calcSingleAxisPeaks(state.B + B_AXIS_OFFSET, state.theta);
     const lo = peaks.freqLo / 1000, hi = peaks.freqHi / 1000;
     const compact = w < 600;
     // 窄屏仍保持左右对应：压缩 ODMR 图与图间距，而不是上下堆叠。
@@ -157,7 +159,7 @@ if (canvas) {
 
   function update() {
     state.B = Number(slider.value);
-    const peaks = calcSingleAxisPeaks(state.B, state.theta);
+    const peaks = calcSingleAxisPeaks(state.B + B_AXIS_OFFSET, state.theta);
     bOut.textContent = `${state.B.toFixed(1)} mT`;
     loOut.textContent = `${(peaks.freqLo / 1000).toFixed(3)} GHz`;
     hiOut.textContent = `${(peaks.freqHi / 1000).toFixed(3)} GHz`;

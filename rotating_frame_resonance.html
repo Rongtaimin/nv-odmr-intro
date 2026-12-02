@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旋转参考系中的自旋共振</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { color: var(--kimi-color-text-primary); }
+  button, input { font: inherit; }
+  .widget {
+    width: 100%;
+    padding-block-start: var(--kimi-space-4);
+    padding-inline: var(--kimi-space-4);
+    padding-block-end: var(--kimi-space-4);
+    font-family: var(--kimi-font-sans, sans-serif);
+  }
+  svg text { font-family: var(--kimi-font-sans, sans-serif); }
+  .intro { margin: var(--kimi-space-2) 0 var(--kimi-space-4); max-width: 880px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kimi-space-3); margin-bottom: var(--kimi-space-4); }
+  .speed { display: flex; align-items: center; gap: var(--kimi-space-2); min-width: 220px; flex: 1; }
+  .speed input { width: 100%; accent-color: var(--kimi-color-text-primary); }
+  .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--kimi-space-3); }
+  .frame { padding: var(--kimi-space-3); min-width: 0; }
+  .frame h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .frame .subtitle { margin: var(--kimi-space-1) 0 0; font-size: 13px; line-height: 20px; }
+  .diagram { display: block; width: 100%; height: auto; }
+  .axis { stroke: var(--kimi-color-text-quaternary); stroke-width: 1; }
+  .guide { stroke: var(--kimi-color-text-quaternary); stroke-width: 1; stroke-dasharray: 4 5; fill: none; }
+  .trajectory { stroke: var(--kimi-chart-1); stroke-width: 1.3; stroke-dasharray: 5 5; fill: none; opacity: 0.55; }
+  .mu-vector { stroke: var(--kimi-chart-1); stroke-width: 4; stroke-linecap: round; }
+  .b1-vector { stroke: #d97706; stroke-width: 3; stroke-linecap: round; }
+  .b0-vector { stroke: var(--kimi-color-text-primary); stroke-width: 3; stroke-linecap: round; }
+  .mu-label { fill: var(--kimi-chart-1); font-size: 15px; font-weight: 500; }
+  .b1-label { fill: #b45309; font-size: 14px; font-weight: 500; }
+  .b0-label { fill: var(--kimi-color-text-primary); font-size: 14px; font-weight: 500; }
+  .svg-note { fill: var(--kimi-color-text-secondary); font-size: 12px; }
+  .svg-meta { fill: var(--kimi-color-text-tertiary); font-size: 11px; }
+  .caption { margin: 0; padding-block-start: var(--kimi-space-2); border-block-start: 1px solid var(--kimi-color-border); font-size: 13px; line-height: 20px; color: var(--kimi-color-text-secondary); }
+  .explanation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--kimi-space-3); margin-block-start: var(--kimi-space-4); }
+  .explain-item { border-block-start: 1px solid var(--kimi-color-border); padding-block-start: var(--kimi-space-2); font-size: 13px; line-height: 20px; color: var(--kimi-color-text-secondary); }
+  .explain-item strong { display: block; color: var(--kimi-color-text-primary); font-weight: 500; }
+  .formula { margin-block-start: var(--kimi-space-4); padding: var(--kimi-space-3) 0; border-block: 1px solid var(--kimi-color-border); font-size: 14px; line-height: 23px; }
+  .note { margin: var(--kimi-space-2) 0 0; font-size: 12px; line-height: 20px; }
+  @media (max-width: 680px) {
+    .frames, .explanation { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="widget">
+  <h1 class="kimi-page-title" style="margin:0">为什么共振时，微波能持续翻转自旋？</h1>
+  <p class="intro kimi-text-secondary">关键不是微波变得更强，而是它的横向磁场与磁矩进动保持固定相位。换到同频旋转参考系后，交变场变成近似静止的场，力矩因此不再来回抵消。</p>
+
+  <div class="toolbar">
+    <button class="kimi-button kimi-button--primary" id="play" type="button" aria-pressed="true">暂停动画</button>
+    <button class="kimi-button kimi-button--secondary" id="reset" type="button">回到初始状态</button>
+    <label class="speed"><span class="kimi-label">演示速度</span><input id="speed" type="range" min="0.3" max="2" step="0.1" value="0.8" aria-label="动画演示速度"><span class="kimi-number" id="speedValue">0.8×</span></label>
+  </div>
+
+  <section class="frames">
+    <div class="kimi-panel frame">
+      <h2>实验室参考系</h2>
+      <p class="subtitle kimi-text-secondary">磁矩与 B₁ 都以角频率 ω₀ 绕 z 轴旋转</p>
+      <svg class="diagram" id="labSvg" viewBox="0 0 380 310" role="img" aria-labelledby="labTitle labDesc">
+        <title id="labTitle">实验室参考系中的同步进动</title>
+        <desc id="labDesc">蓝色磁矩绕静磁场进动，橙色微波磁场以相同频率旋转，并比横向磁矩超前九十度。</desc>
+        <defs>
+          <marker id="arrowMuLab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--kimi-chart-1)"></path></marker>
+          <marker id="arrowB1Lab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#d97706"></path></marker>
+          <marker id="arrowB0Lab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--kimi-color-text-primary)"></path></marker>
+        </defs>
+        <line x1="190" y1="165" x2="190" y2="30" class="axis"></line>
+        <text x="198" y="32" class="svg-meta">z</text>
+        <path id="labPlane" class="guide"></path>
+        <path id="labCone" class="trajectory"></path>
+        <line id="labB0" x1="190" y1="165" x2="190" y2="48" class="b0-vector" marker-end="url(#arrowB0Lab)"></line>
+        <text x="200" y="55" class="b0-label">B₀（静止）</text>
+        <line id="labMu" x1="190" y1="165" x2="240" y2="100" class="mu-vector" marker-end="url(#arrowMuLab)"></line>
+        <text id="labMuLabel" x="248" y="96" class="mu-label">磁矩 μ</text>
+        <line id="labB1" x1="190" y1="165" x2="150" y2="185" class="b1-vector" marker-end="url(#arrowB1Lab)"></line>
+        <text id="labB1Label" x="100" y="200" class="b1-label">微波 B₁</text>
+        <text x="190" y="285" text-anchor="middle" class="svg-note">同频旋转，且 B₁ 比横向 μ 超前 90°</text>
+        <text x="190" y="303" text-anchor="middle" class="svg-meta">这个相位差使力矩持续改变倾角，而非平均抵消</text>
+      </svg>
+      <p class="caption">看到的运动由两部分组成：绕 B₀ 的快速进动，以及微波引起的缓慢翻转。</p>
+    </div>
+
+    <div class="kimi-panel frame">
+      <h2>同频旋转参考系</h2>
+      <p class="subtitle kimi-text-secondary">坐标系也以 ω₀ 绕 z 轴旋转：Δω = ω₀ − ω = 0</p>
+      <svg class="diagram" id="rotSvg" viewBox="0 0 380 310" role="img" aria-labelledby="rotTitle rotDesc">
+        <title id="rotTitle">共振旋转参考系中的固定微波场</title>
+        <desc id="rotDesc">橙色微波场固定沿 y 撇方向，蓝色磁矩在 x 撇 z 撇平面内绕它持续进动，形成拉比翻转。</desc>
+        <defs>
+          <marker id="arrowMuRot" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--kimi-chart-1)"></path></marker>
+          <marker id="arrowB1Rot" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#d97706"></path></marker>
+        </defs>
+        <line x1="190" y1="165" x2="190" y2="30" class="axis"></line>
+        <line x1="190" y1="165" x2="300" y2="165" class="axis"></line>
+        <line x1="190" y1="165" x2="245" y2="188" class="axis"></line>
+        <text x="198" y="32" class="svg-meta">z′</text>
+        <text x="304" y="169" class="svg-meta">x′</text>
+        <text x="250" y="194" class="svg-meta">y′</text>
+        <circle cx="190" cy="165" r="82" class="trajectory"></circle>
+        <path d="M250 92 Q270 78 282 96" fill="none" stroke="var(--kimi-chart-1)" stroke-width="1.5"></path>
+        <text x="278" y="82" text-anchor="middle" class="svg-note">拉比翻转</text>
+        <line id="rotMu" x1="190" y1="165" x2="240" y2="100" class="mu-vector" marker-end="url(#arrowMuRot)"></line>
+        <text id="rotMuLabel" x="248" y="96" class="mu-label">磁矩 μ</text>
+        <line id="rotB1" x1="190" y1="165" x2="240" y2="188" class="b1-vector" marker-end="url(#arrowB1Rot)"></line>
+        <text x="249" y="202" class="b1-label">B₁（固定）</text>
+        <text x="190" y="285" text-anchor="middle" class="svg-note">纵向有效场为 0，只留下固定的横向 B₁</text>
+        <text x="190" y="303" text-anchor="middle" class="svg-meta">μ 绕 B₁ 进动：0 → ±1 → 0，形成拉比振荡</text>
+      </svg>
+      <p class="caption">快速进动被坐标变换“减去”了，剩下的就是微波持续驱动自旋翻转。</p>
+    </div>
+  </section>
+
+  <section class="explanation">
+    <div class="explain-item"><strong>1　静磁场设定特征频率</strong>B₀ 给磁矩一个绕 z 轴的进动频率；在 NV 中，还要把零场分裂 D 包含进跃迁频率。</div>
+    <div class="explain-item"><strong>2　微波横向分量施加力矩</strong>只有垂直于 B₀ 的分量能有效改变自旋方向。图中 B₁ 与横向磁矩相差 90°，因此力矩指向倾角变化方向。</div>
+    <div class="explain-item"><strong>3　旋转变换消除失步</strong>共振时 B₁ 在旋转坐标系中固定，磁矩便绕它连续进动；失谐时 B₁ 仍会旋转，驱动效果大幅减弱。</div>
+  </section>
+
+  <div class="formula">
+    对简单二能级图像：B<sub>eff</sub> = (B₀ − ω/γ) ẑ + B₁ x̂′。共振时 ω = γB₀，所以 B<sub>eff</sub> = B₁ x̂′。
+    <p class="note kimi-text-secondary">对 NV 的 0 ↔ ±1 跃迁，应把特征角频率理解为 ω₀ = 2πf±，其中 f± = D ± γB，而不是仅用 γB₀。图展示的是共振附近的等效二能级动力学；磁矩经典矢量对应自旋相干叠加态的期望值。</p>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  const $ = function (id) { return document.getElementById(id); };
+  const C = 190;
+  const L = 82;
+  let elapsed = 0;
+  let lastTime = null;
+  let raf = null;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let playing = !reduced;
+  let speed = 0.8;
+
+  function project(v) {
+    return { x: C + L * (v[0] + 0.55 * v[1]), y: 165 + L * (0.28 * v[1] - v[2]) };
+  }
+  function setVector(id, vector) {
+    const p = project(vector);
+    const line = $(id);
+    line.setAttribute("x1", C); line.setAttribute("y1", 165);
+    line.setAttribute("x2", p.x); line.setAttribute("y2", p.y);
+    return p;
+  }
+  function setLabel(id, point) {
+    const label = $(id);
+    label.setAttribute("x", point.x + 8);
+    label.setAttribute("y", point.y - 8);
+  }
+  function ringPath(z, radius) {
+    const points = [];
+    for (let i = 0; i <= 72; i += 1) {
+      const a = i / 72 * Math.PI * 2;
+      points.push(project([radius * Math.cos(a), radius * Math.sin(a), z]));
+    }
+    return points.map(function (p, i) { return (i ? "L" : "M") + p.x.toFixed(2) + " " + p.y.toFixed(2); }).join(" ") + " Z";
+  }
+  function draw() {
+    const phi = 0.35 - elapsed * 2.4;
+    const theta = 0.45 - elapsed * 0.55;
+    const sinT = Math.sin(theta);
+    const cosT = Math.cos(theta);
+    const labMu = [sinT * Math.cos(phi), sinT * Math.sin(phi), cosT];
+    const labB1 = [0.82 * Math.cos(phi + Math.PI / 2), 0.82 * Math.sin(phi + Math.PI / 2), 0];
+    const rotMu = [sinT, 0, cosT];
+    const rotB1 = [0, 0.82, 0];
+
+    $("labPlane").setAttribute("d", ringPath(0, 1.05));
+    $("labCone").setAttribute("d", ringPath(cosT, Math.abs(sinT)));
+    setLabel("labMuLabel", setVector("labMu", labMu));
+    setLabel("labB1Label", setVector("labB1", labB1));
+    setLabel("rotMuLabel", setVector("rotMu", rotMu));
+    setVector("rotB1", rotB1);
+  }
+  function frame(time) {
+    if (!playing) { lastTime = null; raf = null; return; }
+    if (lastTime !== null) elapsed += (time - lastTime) / 1000 * speed;
+    lastTime = time;
+    draw();
+    raf = window.requestAnimationFrame(frame);
+  }
+  function updatePlayButton() {
+    $("play").textContent = playing ? "暂停动画" : "播放动画";
+    $("play").setAttribute("aria-pressed", playing ? "true" : "false");
+  }
+  $("play").addEventListener("click", function () {
+    playing = !playing;
+    updatePlayButton();
+    if (playing && raf === null) { lastTime = null; raf = window.requestAnimationFrame(frame); }
+  });
+  $("reset").addEventListener("click", function () { elapsed = 0; lastTime = null; draw(); });
+  $("speed").addEventListener("input", function () {
+    speed = Number($("speed").value);
+    $("speedValue").textContent = speed.toFixed(1) + "×";
+  });
+  document.addEventListener("visibilitychange", function () { lastTime = null; });
+  updatePlayButton();
+  draw();
+  if (playing) raf = window.requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
