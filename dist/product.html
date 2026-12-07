@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>产品介绍 · NV 色心量子磁测量系统</title>
+<title>产品介绍 · 金刚石 NV 色心量子磁强计</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,45 +20,171 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">Product · 产品介绍</div>
-    <h1>NV 色心量子磁测量系统</h1>
-    <p class="lede">基于金刚石 NV 色心光探测磁共振（ODMR）原理的量子磁测量系统：绿光泵浦、微波扫频、荧光读出的全部环节集成于一套桌面化装置，配合二维扫描平台实现逐点磁场成像。</p>
+    <div class="kicker">南京邮电大学 · 科技成果</div>
+    <h1>金刚石 NV 色心量子磁强计</h1>
+    <p class="lede">给芯片做“量子体检”：0.001T—3T 宽量程、微米级空间分辨率，1.0—1.5T 范围准确度优于 13 ppm。</p>
+    <div class="hero-badges" aria-label="核心指标">
+      <span class="badge"><b>0.001T—3T</b> 测量范围</span>
+      <span class="badge"><b>微米级</b> 空间分辨率</span>
+      <span class="badge"><b>近百倍</b> 测量效率提升</span>
+    </div>
+
+    <div class="product-visuals" aria-label="产品实物与数字孪生模型">
+      <figure class="product-visual product-visual--system">
+        <img src="assets/product.png" alt="NV 色心量子磁强计实物：核心控制器、NV 探头与二维扫描平台">
+        <figcaption>高度集成的实物系统</figcaption>
+      </figure>
+      <figure class="product-visual product-visual--twin">
+        <img src="assets/product-digital-twin.png" alt="核心控制器的三维数字孪生模型，展示机箱结构与接口布局">
+        <figcaption>核心控制器数字孪生模型</figcaption>
+      </figure>
+    </div>
+    <p class="product-visual-caption"><strong>数字孪生驱动，高度集成。</strong>从三维模型到实物系统，将光学、微波、荧光采集与扫描测控集成于一套桌面化装置，实现从设计、装配到测量应用的协同。</p>
   </div>
 </header>
 
 <main>
 
-<!-- ================= 系统总览 ================= -->
 <section id="overview">
   <div class="wrap">
-    <div class="kicker">01 · 系统组成</div>
-    <h2>三大部件，一套完整测量链</h2>
-    <figure class="figure" style="margin-top:24px">
-      <img src="assets/product.png" alt="NV 色心量子磁测量系统实物图：左侧红色机箱为核心控制器（集成光学与测控），中部为 NV 探头（采集荧光），右下为二维扫描平台（逐点扫描与精密定位）" style="width:100%;border-radius:8px;display:block">
-      <figcaption>系统实物：核心控制器（集成光学与测控）、NV 探头（采集荧光）、二维扫描平台（逐点扫描与精密定位）。</figcaption>
-    </figure>
-    <div class="ref-grid">
-      <div class="ref">
-        <div class="k">核心控制器</div>
-        <div class="v" style="font-size:1rem;color:var(--ink)">集成光学与测控</div>
-        <div class="d">激光泵浦、微波扫频与荧光探测一体化集成，是整套系统的"大脑"。</div>
+    <div class="kicker">产品总览</div>
+    <h2>宽量程、微米级、自校准的量子精密测量</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>测量原理</h3>
+        <p>金刚石 NV 色心的电子自旋对磁场极其敏感。激光激发自旋极化，微波调控自旋跃迁，荧光强度变化即可精确反映磁场。团队据此研制出金刚石 NV 色心量子磁强计，实现宽量程、微米级精密测量。</p>
       </div>
-      <div class="ref">
-        <div class="k">NV 探头</div>
-        <div class="d">光纤耦合的金刚石 NV 色心探头，负责在待测位置采集荧光信号，把磁场信息"读"出来。</div>
-      </div>
-      <div class="ref">
-        <div class="k">二维扫描平台</div>
-        <div class="d">逐点扫描与精密定位，带动探头扫过样品表面，获得空间分辨的磁场分布图像。</div>
+      <div class="card">
+        <h3>面向真实测试需求</h3>
+        <p>芯片制程进入纳米级、磁性材料性能持续提升，高精度磁场测量成为半导体制造、新材料研发和高端装备的基础需求。该系统面向微米级显微测量与复杂现场测试，突破传统磁强计毫米级分辨率、多探头切换和磁场均匀性要求严苛等限制。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 延伸阅读 ================= -->
+<section id="technology">
+  <div class="wrap">
+    <div class="kicker">核心技术</div>
+    <h2>四项突破，构成完整测量能力</h2>
+    <div class="ref-grid">
+      <article class="ref">
+        <div class="k">宽量程单探头</div>
+        <div class="v">0.01T—1.5T 连续覆盖</div>
+        <div class="d">解决低场信噪比不足与高场饱和的矛盾，免去多探头切换。</div>
+      </article>
+      <article class="ref">
+        <div class="k">微米级成像</div>
+        <div class="v">荧光收集效率提升 15 倍</div>
+        <div class="d">独创锥形光纤量子探头，可直接观测芯片表面电磁场与磁畴结构。</div>
+      </article>
+      <article class="ref">
+        <div class="k">高效信号处理</div>
+        <div class="v">测量效率提升近百倍</div>
+        <div class="d">量子态脉冲副载波调制提升信噪比；FPGA 集成化处理与锁频技术提升测量效率。</div>
+      </article>
+      <article class="ref">
+        <div class="k">量子自校准</div>
+        <div class="v">绝对测量，免定期校准</div>
+        <div class="d">基于自旋量子特性实现磁场绝对测量，并可同步测量温度、应力。</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="comparison">
+  <div class="wrap">
+    <div class="kicker">性能对比</div>
+    <h2>与核磁共振磁强计对比</h2>
+    <div class="table-wrap product-table-wrap">
+      <table class="product-table">
+        <thead>
+          <tr><th scope="col">对比项</th><th scope="col">NV 色心量子磁强计</th><th scope="col">核磁共振磁强计</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">测量范围</th><td>0.001T—3T；单探头连续 0.01T—1.5T</td><td>0.05T—1.5T，需换三种探头</td></tr>
+          <tr><th scope="row">空间分辨率</th><td>微米级</td><td>毫米级</td></tr>
+          <tr><th scope="row">准确度</th><td>1.0—1.5T 优于 13 ppm</td><td>计量黄金标准（对标基准）</td></tr>
+          <tr><th scope="row">测量效率</th><td>提升近百倍</td><td>基准</td></tr>
+          <tr><th scope="row">校准方式</th><td>量子自校准</td><td>需定期校准</td></tr>
+          <tr><th scope="row">磁场环境</th><td>可测大梯度磁场</td><td>对均匀性要求严苛</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="applications">
+  <div class="wrap">
+    <div class="kicker">应用场景</div>
+    <h2>从芯片失效分析到磁场量子计量</h2>
+    <div class="ref-grid">
+      <article class="ref">
+        <div class="k">芯片测试与失效分析</div>
+        <div class="d">已用于头部芯片企业的芯片电磁兼容测试，实现晶圆级电磁场分布成像，异常定位精度达亚微米级。</div>
+      </article>
+      <article class="ref">
+        <div class="k">磁性材料显微表征</div>
+        <div class="d">开展高端永磁材料表面磁场自溯源显微测量，解决磁场与温度同时定量测量的难题。</div>
+      </article>
+      <article class="ref">
+        <div class="k">宽量程磁场量子计量</div>
+        <div class="d">遵循 JJF 1832—2020 规范，测量结果可溯源，与 PT 系列性能可比且免换探头。</div>
+      </article>
+      <article class="ref">
+        <div class="k">医疗影像装备研发</div>
+        <div class="d">为低场 MRI 设备提供磁场均匀性实时监测。</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap">
+    <div class="kicker">验证与荣誉</div>
+    <h2>从科技评价、计量校准到行业认可</h2>
+    <div class="ref-grid">
+      <article class="ref">
+        <div class="k">2020 年 · 科技评价</div>
+        <div class="v">国际先进水平</div>
+        <div class="d">关键技术通过权威科技评价，获专家组认定。</div>
+      </article>
+      <article class="ref">
+        <div class="k">2025 年 · 计量校准</div>
+        <div class="v">准确度优于 13 ppm</div>
+        <div class="d">经中国计量科学研究院 PT2025 校准，覆盖 1.0—1.5T 范围。</div>
+      </article>
+      <article class="ref">
+        <div class="k">2025 年 · 奖项与提名</div>
+        <div class="d">获中国仪器仪表学会科技进步奖；入选“2025 中国物联网大会物联网领域十大科技进展”提名。</div>
+      </article>
+    </div>
+    <p class="product-ip"><strong>核心知识产权：</strong>ZL202210862955.2、ZL201810915727.0。</p>
+  </div>
+</section>
+
+<section id="cooperation">
+  <div class="wrap">
+    <div class="kicker">产业化合作</div>
+    <h2>从检测服务走向设备销售与能力共建</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>产业化路径</h3>
+        <p><strong>现阶段：</strong>已为龙头企业提供检测服务。</p>
+        <p><strong>近期：</strong>委托检测与设备销售双轨放量。</p>
+        <p><strong>中期：</strong>与计量机构共建校准服务能力。</p>
+      </div>
+      <div class="card">
+        <h3>合作对象与方式</h3>
+        <p>面向芯片与封测企业质量／失效分析部门、计量检测机构、磁性材料企业研发部门和医疗影像设备企业。</p>
+        <p>可通过技术转让、技术开发、作价入股、技术咨询、共建联合实验室、技术服务、概念验证合作及企业委托开发等方式开展合作。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="more">
   <div class="wrap">
-    <div class="kicker">02 · 延伸阅读</div>
+    <div class="kicker">延伸阅读</div>
     <h2>了解背后的原理与最新进展</h2>
     <div class="cols">
       <div class="card">
@@ -79,7 +205,8 @@
 
 <footer>
   <div class="wrap">
-    <p>NV 色心量子磁测量系统 · 产品介绍</p>
+    <p>产品内容参考：南京邮电大学产业合作处《南邮量子磁强计：给芯片做“量子体检”》。</p>
+    <p><a href="https://mp.weixin.qq.com/s/aZzpUKmR_ieX4Ti1y90MhA" target="_blank" rel="noopener noreferrer">查看参考文章 ↗</a></p>
   </div>
 </footer>
 

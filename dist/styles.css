@@ -160,6 +160,7 @@ footer{padding:48px 0 64px;color:var(--ink-2);font-size:.85rem;border-top:1px so
   section{padding:44px 0}
   .hero{padding:48px 0 40px}
   h2{font-size:1.45rem}
+  .hero h1{text-wrap:wrap}
   /* 顶栏：单行横向滑动，避免换行挤占屏幕 */
   .nav-inner{flex-wrap:nowrap;overflow-x:auto;padding:10px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .nav-inner::-webkit-scrollbar{display:none}
@@ -214,4 +215,32 @@ footer{padding:48px 0 64px;color:var(--ink-2);font-size:.85rem;border-top:1px so
 
 @media (max-width:700px){
   #spin-resonance .formula{white-space:normal;overflow-wrap:break-word;line-height:1.8}
+}
+
+/* 产品介绍：实物小图与数字孪生主图 */
+.product-visuals{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px;align-items:center;margin-top:32px}
+.product-visual{min-width:0;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.product-visual--twin{padding:16px}
+.product-visual img{display:block;width:100%;height:auto;border-radius:8px;background:oklch(0.97 0.005 80)}
+.product-visual--twin img{max-height:600px;object-fit:contain}
+.product-visual figcaption{margin-top:10px;color:var(--ink-2);font-size:.82rem;text-align:center}
+.product-visual-caption{max-width:75ch;margin:18px 0 0;color:var(--ink-2);font-size:.95rem}
+.product-visual-caption strong{color:var(--ink)}
+.product-table-wrap{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;background:var(--bg-2)}
+.product-table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.6}
+.product-table th,.product-table td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.product-table tr:last-child th,.product-table tr:last-child td{border-bottom:none}
+.product-table thead th{color:var(--ink);background:var(--bg-3);font-weight:600}
+.product-table tbody th{color:var(--ink-2);font-weight:500;white-space:nowrap}
+.product-table tbody td:nth-child(2){color:var(--ink)}
+.product-table tbody td:nth-child(3){color:var(--ink-2)}
+.product-ip{margin-top:20px;color:var(--ink-2);font-size:.9rem}
+.product-ip strong{color:var(--ink)}
+@media (max-width:700px){
+  .product-visuals{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}
+  .product-visual--system{width:72%;margin:0 auto}
+  .product-visual--twin{width:100%}
+  .product-visual--twin img{max-height:none}
+  .product-table th,.product-table td{padding:9px 8px;font-size:.78rem;line-height:1.5}
+  .product-table tbody th{white-space:normal}
 }
