@@ -217,12 +217,10 @@ footer{padding:48px 0 64px;color:var(--ink-2);font-size:.85rem;border-top:1px so
   #spin-resonance .formula{white-space:normal;overflow-wrap:break-word;line-height:1.8}
 }
 
-/* 产品介绍：实物小图与数字孪生主图 */
-.product-visuals{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px;align-items:center;margin-top:32px}
+/* 产品介绍：实物图 */
+.product-visuals{display:grid;grid-template-columns:minmax(0,460px);justify-content:center;gap:24px;align-items:center;margin-top:32px}
 .product-visual{min-width:0;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
-.product-visual--twin{padding:16px}
 .product-visual img{display:block;width:100%;height:auto;border-radius:8px;background:oklch(0.97 0.005 80)}
-.product-visual--twin img{max-height:600px;object-fit:contain}
 .product-visual figcaption{margin-top:10px;color:var(--ink-2);font-size:.82rem;text-align:center}
 .product-visual-caption{max-width:75ch;margin:18px 0 0;color:var(--ink-2);font-size:.95rem}
 .product-visual-caption strong{color:var(--ink)}
@@ -238,9 +236,6 @@ footer{padding:48px 0 64px;color:var(--ink-2);font-size:.85rem;border-top:1px so
 .product-ip strong{color:var(--ink)}
 @media (max-width:700px){
   .product-visuals{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}
-  .product-visual--system{width:72%;margin:0 auto}
-  .product-visual--twin{width:100%}
-  .product-visual--twin img{max-height:none}
   .product-table th,.product-table td{padding:9px 8px;font-size:.78rem;line-height:1.5}
   .product-table tbody th{white-space:normal}
 }
