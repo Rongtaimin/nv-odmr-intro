@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>产品介绍 · 金刚石 NV 色心量子磁强计</title>
+<title>产品介绍 · 量子精密测量仪器</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,6 +17,15 @@
     <a href="results.html">近期成果</a>
   </div>
 </nav>
+
+<div class="product-tabs" role="tablist" aria-label="产品切换">
+  <button class="product-tab" id="tab-magnetometer" type="button" role="tab" aria-selected="true" aria-controls="panel-magnetometer">产品一 <small>NV 色心量子磁强计</small></button>
+  <button class="product-tab" id="tab-moke" type="button" role="tab" aria-selected="false" aria-controls="panel-moke" tabindex="-1">产品二 <small>Focused MOKE</small></button>
+</div>
+
+<main>
+
+<div class="product-panel" id="panel-magnetometer" role="tabpanel" aria-labelledby="tab-magnetometer">
 
 <header class="hero">
   <div class="wrap">
@@ -38,8 +47,6 @@
     <p class="product-visual-caption"><strong>数字孪生驱动，高度集成。</strong>从三维模型到实物系统，将光学、微波、荧光采集与扫描测控集成于一套桌面化装置，实现从设计、装配到测量应用的协同。</p>
   </div>
 </header>
-
-<main>
 
 <section id="overview">
   <div class="wrap">
@@ -178,14 +185,180 @@
   </div>
 </section>
 
+</div><!-- /panel-magnetometer -->
+
+<div class="product-panel" id="panel-moke" role="tabpanel" aria-labelledby="tab-moke" hidden>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">青柚量子 · QuantaX 新品发布</div>
+    <h1>Focused MOKE 聚焦磁光克尔测量系统</h1>
+    <p class="lede">面向磁性薄膜、微纳磁性结构与自旋电子器件研究的局域磁性测量系统。高灵敏磁光检测、亚微米激光聚焦、显微成像、精密位移调节与磁场扫描融为一体，让中国原创科学仪器走进科研一线。</p>
+    <div class="hero-badges" aria-label="核心指标">
+      <span class="badge"><b>0.03 mdeg</b> 偏转角分辨力</span>
+      <span class="badge"><b>&lt;200 nm</b> 聚焦光斑</span>
+      <span class="badge"><b>&gt;1 Hz</b> M-H 回线刷新</span>
+    </div>
+
+    <div class="product-visuals" aria-label="产品实物">
+      <figure class="product-visual product-visual--system">
+        <img src="assets/moke-system.png" alt="QuantaX Focused MOKE 聚焦磁光克尔测量系统实物：红色紧凑型光学主机、三轴位移平台、磁场线圈与测量软件界面">
+        <figcaption>Focused MOKE 系统实物</figcaption>
+      </figure>
+    </div>
+    <p class="product-visual-caption"><strong>显微观察、光斑定位、磁场扫描与磁光信号检测，统一实验流程。</strong>紧凑型光学主机、模块化磁场系统、精密三轴位移平台与可视化测量软件，共同构成面向前沿科研需求的磁光测量平台。</p>
+  </div>
+</header>
+
+<section id="moke-context">
+  <div class="wrap">
+    <div class="kicker">研发背景</div>
+    <h2>磁性表征正在走向微纳尺度</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>研究对象不断延伸</h3>
+        <p>随着自旋电子学、磁随机存储器（MRAM）、二维磁性材料、磁性传感器及新型信息器件的快速发展，磁性材料的研究对象正在由宏观块体向超薄薄膜、微纳结构及功能器件不断延伸。传统 VSM、SQUID 等手段能够获取样品整体磁性信息，但对微纳器件中特定区域的局域磁性表征仍存在局限。</p>
+      </div>
+      <div class="card">
+        <h3>新的实验需求</h3>
+        <p><strong>测量区域越来越小：</strong>需要亚微米尺度的局域磁性表征。<strong>磁性信号越来越弱：</strong>超薄磁性薄膜与二维材料对灵敏度提出更高要求。<strong>实验效率越来越高：</strong>需要快速获取磁滞回线、实时观察磁性变化。<strong>实验场景越来越复杂：</strong>低温、强磁场、电流激励及磁光-电学联合测量成为重要方向。<strong>测量位置需要明确：</strong>不仅获得数据，还要知道数据来自器件的哪个位置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="moke-performance">
+  <div class="wrap">
+    <div class="kicker">核心性能</div>
+    <h2>高灵敏、亚微米、快速测量</h2>
+    <div class="ref-grid">
+      <article class="ref">
+        <div class="k">高灵敏磁光检测</div>
+        <div class="v">0.03 mdeg 偏转角分辨力</div>
+        <div class="d">具备亚纳米厚度磁性薄膜分析能力，助力微弱磁光信号研究。</div>
+      </article>
+      <article class="ref">
+        <div class="k">亚微米激光聚焦</div>
+        <div class="v">光斑尺寸优于 200 nm</div>
+        <div class="d">面向微纳磁性结构、微型器件及特定区域的局域磁性表征。</div>
+      </article>
+      <article class="ref">
+        <div class="k">快速磁滞回线测量</div>
+        <div class="v">M-H 回线刷新率优于 1 Hz</div>
+        <div class="d">实现磁性响应的快速表征，提高实验调试与科研测量效率。</div>
+      </article>
+    </div>
+
+    <h3>产品功能</h3>
+    <div class="ref-grid">
+      <article class="ref">
+        <div class="k">清晰显微成像</div>
+        <div class="d">集成显微成像光路，可清晰观察样品表面的微纳加工图形、电极与微型磁性器件。</div>
+      </article>
+      <article class="ref">
+        <div class="k">激光光斑可视化定位</div>
+        <div class="d">观察样品的同时直观识别激光聚焦光斑位置，通过精密位移平台调整测量区域，使磁光测量与样品空间位置建立对应关系。</div>
+      </article>
+      <article class="ref">
+        <div class="k">面内与面外磁性测量</div>
+        <div class="d">pMOKE 极向模式用于面外磁性、垂直磁各向异性及磁化翻转研究；LMOKE 纵向模式用于面内磁性、面内磁各向异性及磁滞行为研究。</div>
+      </article>
+    </div>
+
+    <figure class="moke-figure">
+      <img src="assets/moke-modes.png" alt="面外与面内磁性测量模式示意图：左侧为 pMOKE 极向克尔效应，右侧为 LMOKE 纵向克尔效应">
+      <figcaption>面外 pMOKE 与面内 LMOKE 两种磁光克尔测量模式</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="moke-cases">
+  <div class="wrap">
+    <div class="kicker">典型案例</div>
+    <h2>从样品显微成像到典型 MOKE 磁滞回线</h2>
+    <div class="cols">
+      <figure class="moke-figure">
+        <img src="assets/moke-sample.png" alt="微纳加工器件的样品显微成像：中心功能区域清晰可见，激光光斑聚焦位置明确">
+        <figcaption>样品显微成像：器件电极结构与激光光斑聚焦位置</figcaption>
+      </figure>
+      <figure class="moke-figure">
+        <img src="assets/moke-curve.png" alt="设备实测的 MOKE 磁滞回线曲线，横轴为磁场（G），呈现明显磁滞与磁化翻转行为">
+        <figcaption>设备实测的 MOKE 磁滞回线</figcaption>
+      </figure>
+    </div>
+    <p>通过对目标区域进行磁场扫描，获取对应的磁光克尔磁滞回线。典型曲线呈现明显的磁滞特征和磁化翻转行为，可用于分析矫顽场、磁化翻转特性、剩磁与饱和磁光响应、回线方形度以及不同位置的局域磁性差异；通过改变测量位置，还可对同一样品的不同区域开展磁性对比研究。</p>
+  </div>
+</section>
+
+<section id="moke-modules">
+  <div class="wrap">
+    <div class="kicker">模块化拓展</div>
+    <h2>面向更多科研场景的模块选件</h2>
+    <p>科学研究不断拓展，科学仪器也应具备持续扩展的能力。Focused MOKE 采用模块化设计，提供丰富的功能扩展选件，从单一磁性测量走向磁、光、电、温多物理场联合实验。</p>
+    <div class="table-wrap product-table-wrap">
+      <table class="product-table">
+        <thead>
+          <tr><th scope="col">扩展选件</th><th scope="col">应用方向</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">低温低振动系统</th><td>温度依赖磁性、低温材料研究</td></tr>
+          <tr><th scope="row">强磁场系统</th><td>高矫顽力材料、磁各向异性研究</td></tr>
+          <tr><th scope="row">锁相测量</th><td>微弱信号提取与噪声抑制</td></tr>
+          <tr><th scope="row">STT 测量</th><td>自旋转移力矩、电流诱导磁化翻转研究</td></tr>
+          <tr><th scope="row">脉冲 I-V 测试</th><td>脉冲电激励及器件电响应研究</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ref-grid">
+      <article class="ref">
+        <div class="k">应用领域</div>
+        <div class="d">磁性薄膜与多层膜、二维磁性材料、自旋电子学与自旋逻辑器件、MRAM 磁随机存储器、磁隧道结（MTJ）、微纳磁性器件、垂直磁各向异性材料、磁性传感器、电流诱导磁化翻转、新型磁性功能材料等。</div>
+      </article>
+      <article class="ref">
+        <div class="k">联系与合作</div>
+        <div class="d">让中国智造的原创科学仪器服务科学创新——欢迎邮件联系：32011851@qq.com。</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</div><!-- /panel-moke -->
+
 </main>
 
 <footer>
   <div class="wrap">
-    <p>产品内容参考：南京邮电大学产业合作处《南邮量子磁强计：给芯片做“量子体检”》。</p>
-    <p><a href="https://mp.weixin.qq.com/s/aZzpUKmR_ieX4Ti1y90MhA" target="_blank" rel="noopener noreferrer">查看参考文章 ↗</a></p>
+    <p>产品一内容参考：南京邮电大学产业合作处《南邮量子磁强计：给芯片做“量子体检”》；产品二内容参考：青柚量子《QuantaX 新品发布 · Focused MOKE》。</p>
+    <p><a href="https://mp.weixin.qq.com/s/aZzpUKmR_ieX4Ti1y90MhA" target="_blank" rel="noopener noreferrer">查看产品一参考文章 ↗</a>　<a href="https://mp.weixin.qq.com/s/G5g1c6aIM_IY-Ze1P_NgTA" target="_blank" rel="noopener noreferrer">查看产品二参考文章 ↗</a></p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.product-tab'));
+  function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panelOf(t).hidden = !on;
+    });
+    if (focus) tab.focus();
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      }
+    });
+  });
+  if (location.hash === '#moke') select(tabs[1]);
+})();
+</script>
 
 </body>
 </html>

@@ -239,3 +239,19 @@ footer{padding:48px 0 64px;color:var(--ink-2);font-size:.85rem;border-top:1px so
   .product-table th,.product-table td{padding:9px 8px;font-size:.78rem;line-height:1.5}
   .product-table tbody th{white-space:normal}
 }
+
+/* 产品介绍：多产品切换 */
+.product-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:22px 24px 0}
+.product-tab{display:inline-flex;align-items:baseline;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink-2);font-size:.92rem;line-height:1.4;transition:border-color .2s,color .2s,background .2s}
+.product-tab small{font-size:.75rem;letter-spacing:.08em;color:var(--ink-2)}
+.product-tab:hover{border-color:var(--accent-2);color:var(--ink)}
+.product-tab[aria-selected="true"]{background:var(--bg-3);border-color:var(--accent);color:var(--ink)}
+.product-tab[aria-selected="true"] small{color:var(--accent)}
+.product-panel[hidden]{display:none}
+.moke-figure{max-width:820px;margin:26px auto 0;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.moke-figure img{display:block;width:100%;height:auto;border-radius:8px;background:oklch(0.97 0.005 80)}
+.moke-figure figcaption{margin-top:10px;color:var(--ink-2);font-size:.85rem;text-align:center}
+@media (max-width:700px){
+  .product-tabs{padding:16px 16px 0;gap:8px}
+  .product-tab{padding:8px 14px;font-size:.85rem}
+}

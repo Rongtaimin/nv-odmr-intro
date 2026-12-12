@@ -1,5 +1,5 @@
 // 单条 NV 轴：ESR 频率曲线与 ODMR 双峰联动图
-import { calcSingleAxisPeaks, D0 } from './physics.js';
+import { calcSingleAxisPeaks, D0 } from './physics/core.js';
 
 const canvas = document.getElementById('esrSplitDemo');
 if (canvas) {
